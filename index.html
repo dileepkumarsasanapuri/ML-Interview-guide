@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete ML Interview Guide — Every Algorithm, Activation Function, and Metric with Code & Visual Explanations">
+  <title>ML Interview Guide — Algorithms, Activations & Metrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1>🧠 ML Interview Guide</h1>
+        <p>Algorithms • Activations • Metrics • Concepts • Deep Learning</p>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Populated by JS -->
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="content-header">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search algorithms, activations, metrics...">
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-section="algorithms">Algorithms</button>
+          <button class="tab-btn" data-section="activations">Activations</button>
+          <button class="tab-btn" data-section="metrics">Metrics</button>
+          <button class="tab-btn" data-section="concepts">Concepts</button>
+          <button class="tab-btn" data-section="deeplearning">Deep Learning</button>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- ════════════ ALGORITHMS SECTION ════════════ -->
+        <div class="section active" id="section-algorithms">
+          <h2 class="section-title">Machine Learning Algorithms</h2>
+          <p class="section-subtitle">Complete implementations with manual (from scratch) and library-based code — Linear, Logistic, Trees, SVM, Boosting, Clustering, PCA, Neural Networks</p>
+
+          <!-- Quick Reference Table -->
+          <div class="algo-card" style="margin-bottom: 28px;">
+            <div class="algo-card-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <div class="left">
+                <div class="algo-badge badge-cyan" style="font-size:1rem;">📋</div>
+                <h3>Quick Reference — Algorithm Comparison</h3>
+              </div>
+              <span class="expand-icon">▾</span>
+            </div>
+            <div class="algo-card-body">
+              <table class="quick-ref-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Type</th>
+                    <th>Interpretability</th>
+                    <th>Speed</th>
+                    <th>Best For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Linear Regression</td><td>Regression</td><td>⭐⭐⭐⭐⭐</td><td>⚡⚡⚡⚡⚡</td><td>Linear relationships, baseline</td></tr>
+                  <tr><td>Logistic Regression</td><td>Classification</td><td>⭐⭐⭐⭐⭐</td><td>⚡⚡⚡⚡⚡</td><td>Binary classification, probability</td></tr>
+                  <tr><td>Decision Tree</td><td>Both</td><td>⭐⭐⭐⭐⭐</td><td>⚡⚡⚡⚡</td><td>Explainable models</td></tr>
+                  <tr><td>Random Forest</td><td>Both</td><td>⭐⭐⭐</td><td>⚡⚡⚡</td><td>General-purpose, robust</td></tr>
+                  <tr><td>SVM</td><td>Classification</td><td>⭐⭐</td><td>⚡⚡</td><td>High-dimensional, small data</td></tr>
+                  <tr><td>KNN</td><td>Both</td><td>⭐⭐⭐⭐</td><td>⚡</td><td>Simple baselines, small data</td></tr>
+                  <tr><td>Naive Bayes</td><td>Classification</td><td>⭐⭐⭐⭐</td><td>⚡⚡⚡⚡⚡</td><td>Text/NLP, real-time</td></tr>
+                  <tr><td>Gradient Boosting</td><td>Both</td><td>⭐⭐</td><td>⚡⚡⚡</td><td>Tabular data, competitions</td></tr>
+                  <tr><td>AdaBoost</td><td>Classification</td><td>⭐⭐⭐</td><td>⚡⚡⚡</td><td>Boosting with simple learners</td></tr>
+                  <tr><td>K-Means</td><td>Clustering</td><td>⭐⭐⭐⭐</td><td>⚡⚡⚡⚡</td><td>Spherical clusters, fast segmentation</td></tr>
+                  <tr><td>DBSCAN</td><td>Clustering</td><td>⭐⭐⭐</td><td>⚡⚡⚡</td><td>Arbitrary shapes, outlier detection</td></tr>
+                  <tr><td>PCA</td><td>Dim. Reduction</td><td>⭐⭐⭐</td><td>⚡⚡⚡⚡</td><td>Visualization, preprocessing</td></tr>
+                  <tr><td>Neural Network</td><td>Both</td><td>⭐</td><td>⚡⚡</td><td>Complex patterns, large data</td></tr>
+                </tbody>
+              </table>
+
+              <div class="explanation" style="margin-top:20px">
+                <h4>🧭 How to Choose an Algorithm</h4>
+                <ul>
+                  <li><b>Small data + simple relationship</b> → Linear / Logistic Regression</li>
+                  <li><b>Need interpretability</b> → Decision Tree, Linear models</li>
+                  <li><b>Tabular data, want best accuracy</b> → XGBoost / LightGBM / CatBoost</li>
+                  <li><b>Text classification</b> → Naive Bayes, then Logistic Regression</li>
+                  <li><b>High-dimensional, small n</b> → SVM with RBF kernel</li>
+                  <li><b>Unsure about cluster shapes</b> → DBSCAN (discovers clusters + outliers)</li>
+                  <li><b>Very large datasets + complex patterns</b> → Neural Networks</li>
+                  <li><b>Quick baseline</b> → Random Forest (almost always decent)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="algo-container">
+            <!-- Algorithm cards inserted here by JS -->
+          </div>
+        </div>
+
+        <!-- ════════════ ACTIVATIONS SECTION ════════════ -->
+        <div class="section" id="section-activations">
+          <h2 class="section-title">Activation Functions</h2>
+          <p class="section-subtitle">Visual graphs, formulas, derivatives, and when to use each activation function — from Sigmoid to GELU</p>
+
+          <!-- Quick comparison -->
+          <div class="algo-card" style="margin-bottom: 24px;">
+            <div class="algo-card-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <div class="left">
+                <div class="algo-badge badge-purple" style="font-size:1rem;">⚡</div>
+                <h3>Activation Functions — Quick Guide</h3>
+              </div>
+              <span class="expand-icon">▾</span>
+            </div>
+            <div class="algo-card-body">
+              <div class="explanation">
+                <h4>🎯 When to Use What?</h4>
+                <ul>
+                  <li><b>Hidden layers (default)</b> → ReLU (start here, it works 90% of the time)</li>
+                  <li><b>Hidden layers (dying ReLU issue)</b> → Leaky ReLU, ELU, or Swish</li>
+                  <li><b>Binary classification output</b> → Sigmoid</li>
+                  <li><b>Multi-class classification output</b> → Softmax</li>
+                  <li><b>Regression output</b> → Linear (no activation)</li>
+                  <li><b>RNN / LSTM gates</b> → Sigmoid (gates) + Tanh (state)</li>
+                  <li><b>Transformers (BERT, GPT)</b> → GELU</li>
+                  <li><b>Modern CNNs (EfficientNet)</b> → Swish / SiLU</li>
+                </ul>
+              </div>
+
+              <div class="explanation">
+                <h4>💡 Why Do We Need Activation Functions?</h4>
+                <p>Without non-linear activations, stacking multiple layers is equivalent to a single linear transformation (matrix multiplication is closed under composition). Activation functions introduce <b>non-linearity</b>, allowing neural networks to learn complex, non-linear decision boundaries and become universal function approximators.</p>
+              </div>
+
+              <table class="quick-ref-table">
+                <thead>
+                  <tr>
+                    <th>Activation</th>
+                    <th>Range</th>
+                    <th>Where Used</th>
+                    <th>Key Issue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Sigmoid</td><td>(0, 1)</td><td>Binary output, LSTM gates</td><td>Vanishing gradient</td></tr>
+                  <tr><td>Tanh</td><td>(−1, 1)</td><td>RNN cells, hidden layers</td><td>Vanishing gradient</td></tr>
+                  <tr><td>ReLU</td><td>[0, ∞)</td><td>Default for hidden layers</td><td>Dying neurons</td></tr>
+                  <tr><td>Leaky ReLU</td><td>(−∞, ∞)</td><td>Hidden layers (fix ReLU)</td><td>α hyperparameter</td></tr>
+                  <tr><td>ELU</td><td>(−α, ∞)</td><td>Hidden layers</td><td>Computationally expensive</td></tr>
+                  <tr><td>Swish</td><td>(≈−0.28, ∞)</td><td>EfficientNet, deep CNNs</td><td>Slightly slower than ReLU</td></tr>
+                  <tr><td>GELU</td><td>(≈−0.17, ∞)</td><td>BERT, GPT, Transformers</td><td>Complex computation</td></tr>
+                  <tr><td>Softmax</td><td>(0, 1) sum=1</td><td>Multi-class output only</td><td>Not for hidden layers</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="activation-grid" id="activation-container">
+            <!-- Activation cards inserted by JS -->
+          </div>
+        </div>
+
+        <!-- ════════════ METRICS SECTION ════════════ -->
+        <div class="section" id="section-metrics">
+          <h2 class="section-title">Evaluation Metrics</h2>
+          <p class="section-subtitle">Every metric for Classification, Regression, and Clustering — with formulas, sklearn code, and when to use each</p>
+
+          <!-- Quick Guide -->
+          <div class="algo-card" style="margin-bottom: 24px;">
+            <div class="algo-card-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <div class="left">
+                <div class="algo-badge badge-orange" style="font-size:1rem;">📐</div>
+                <h3>Metrics — Decision Flowchart</h3>
+              </div>
+              <span class="expand-icon">▾</span>
+            </div>
+            <div class="algo-card-body">
+              <div class="explanation">
+                <h4>🎯 Which Metric Should I Use?</h4>
+                <ul>
+                  <li><b>Balanced classification</b> → Accuracy + F1</li>
+                  <li><b>Imbalanced classification</b> → PR-AUC, F1, MCC, Recall</li>
+                  <li><b>Binary with probability output</b> → ROC-AUC + Log Loss</li>
+                  <li><b>Medical / Fraud (miss is costly)</b> → Recall (Sensitivity)</li>
+                  <li><b>Spam filter (FP is annoying)</b> → Precision</li>
+                  <li><b>Regression (general)</b> → RMSE + R²</li>
+                  <li><b>Regression with outliers</b> → MAE</li>
+                  <li><b>Regression (percentage error)</b> → MAPE</li>
+                  <li><b>Clustering (no labels)</b> → Silhouette Score</li>
+                  <li><b>Clustering (with labels)</b> → Adjusted Rand Index</li>
+                </ul>
+              </div>
+
+              <div class="explanation">
+                <h4>⚠️ Common Interview Questions</h4>
+                <ul>
+                  <li><b>Why not just use accuracy?</b> — Fails on imbalanced data (99% accuracy by predicting majority class)</li>
+                  <li><b>Precision vs Recall trade-off?</b> — Increasing one typically decreases the other. F1 balances both.</li>
+                  <li><b>When is ROC-AUC misleading?</b> — When classes are heavily imbalanced. Use PR-AUC instead.</li>
+                  <li><b>Why MSE and not MAE?</b> — MSE is differentiable everywhere and penalizes large errors more.</li>
+                  <li><b>R² = 0.9 is good?</b> — Depends on context. In physics yes, in social science often accepted lower.</li>
+                  <li><b>What if R² is negative?</b> — Model is worse than predicting the mean. Check for bugs or wrong model choice.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="metrics-container">
+            <!-- Metric cards inserted by JS -->
+          </div>
+        </div>
+
+        <!-- ════════════ CONCEPTS SECTION ════════════ -->
+        <div class="section" id="section-concepts">
+          <h2 class="section-title">ML Concepts & Interview Prep</h2>
+          <p class="section-subtitle">Core theory every ML engineer must know — Bias-Variance, Cross-Validation, Feature Engineering, Regularization, Optimizers, and common interview questions</p>
+          <div id="concepts-container">
+            <!-- Concept cards inserted by JS -->
+          </div>
+        </div>
+
+        <!-- ════════════ DEEP LEARNING SECTION ════════════ -->
+        <div class="section" id="section-deeplearning">
+          <h2 class="section-title">Deep Learning</h2>
+          <p class="section-subtitle">Neural Network architectures, CNNs, RNNs, LSTMs, Transformers, GANs, Autoencoders, Transfer Learning, Loss Functions, Backpropagation &amp; more</p>
+          <div id="dl-container">
+            <!-- Deep Learning cards inserted by JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
